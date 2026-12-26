@@ -8,7 +8,7 @@
  * Ссылка на резюме хранится у каждого языка (languages.resumeUrl).
  */
 export const siteConfig = {
-  name: 'Alex Karas',
+  name: 'Evgen Karas',
   email: 'hello@example.com',
   socials: [
     { label: 'GitHub', href: 'https://github.com/example', handle: 'github.com/example' },

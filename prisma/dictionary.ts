@@ -24,8 +24,8 @@ export const DICTIONARY: DictionaryEntry[] = [
   {
     key: 'meta.title',
     description: 'Заголовок сайта: <title> и Open Graph',
-    ru: 'Alex Karas — Fullstack & AI Developer',
-    en: 'Alex Karas — Fullstack & AI Developer',
+    ru: 'Евгений Карась — Fullstack & AI Developer',
+    en: 'Evgen Karas — Fullstack & AI Developer',
   },
   {
     key: 'meta.description',
