@@ -1,0 +1,85 @@
+@import 'tailwindcss';
+
+/* Тёмная тема управляется классом .dark на <html> (см. ThemeToggle + inline-скрипт в layout). */
+@custom-variant dark (&:where(.dark, .dark *));
+
+:root {
+  color-scheme: light;
+  --bg: #f6f7f9;
+  --surface: #ffffff;
+  --surface-muted: #eef1f5;
+  --fg: #0a1220;
+  --muted: #59636f;
+  --line: #dde3ea;
+  --accent: #0f766e;
+  --accent-contrast: #ffffff;
+  --grid: rgb(10 18 32 / 6%);
+}
+
+.dark {
+  color-scheme: dark;
+  --bg: #070b12;
+  --surface: #0c121c;
+  --surface-muted: #121a26;
+  --fg: #e7edf6;
+  --muted: #8b98a9;
+  --line: #1d2735;
+  --accent: #2dd4bf;
+  --accent-contrast: #04211d;
+  --grid: rgb(231 237 246 / 5%);
+}
+
+@theme inline {
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-surface-muted: var(--surface-muted);
+  --color-fg: var(--fg);
+  --color-muted: var(--muted);
+  --color-line: var(--line);
+  --color-accent: var(--accent);
+  --color-accent-contrast: var(--accent-contrast);
+
+  --font-sans: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-geist-mono), ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+
+@layer base {
+  * {
+    border-color: var(--line);
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    background-color: var(--bg);
+    color: var(--fg);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+  }
+
+  ::selection {
+    background-color: var(--accent);
+    color: var(--accent-contrast);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+  }
+}
+
+@utility grid-bg {
+  background-image:
+    linear-gradient(to right, var(--grid) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--grid) 1px, transparent 1px);
+  background-size: 56px 56px;
+}
+
+@utility container-page {
+  margin-inline: auto;
+  width: 100%;
+  max-width: 72rem;
+  padding-inline: 1.25rem;
+}
